@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>Abdul Moeed Khan | UI/UX & AI Engineer</title>
+  <meta name="description"
+    content="Portfolio of Abdul Moeed Khan - UI/UX Designer & AI Agent Builder. Creating premium digital experiences.">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <main class="container">
+
+    <div class="grid-layout">
+
+      <!-- LEFT COLUMN: Profile -->
+      <section class="glass-card animate-float">
+        <div class="profile-header">
+          <div class="profile-img-container">
+            <img src="assets/img/WhatsApp Image 2026-04-07 at 10.27.42 PM.jpeg" alt="Abdul Moeed Khan"
+              class="profile-img">
+          </div>
+          <h1 class="profile-name text-gradient">Abdul Moeed Khan</h1>
+          <p class="profile-bio">
+            Passionate <span>UI/UX Designer</span> 🎨 & <span>AI Agent Builder</span> 🤖.<br>
+            Final-semester CS student at Iqra University with over <span>7 years</span> of creative experience.
+          </p>
+        </div>
+
+        <div class="btn-group">
+          <a href="tel:+923131315149" class="btn btn-primary">Book A Call</a>
+          <a href="mailto:moeedabdul128@gmail.com" class="btn btn-outline">Send Email</a>
+        </div>
+      </section>
+
+      <!-- MIDDLE COLUMN: Work Experience & Expertise -->
+      <div style="display: flex; flex-direction: column; gap: 2rem;">
+        <!-- Work Experience -->
+        <section class="glass-card">
+          <h3 class="section-title">Work Experience</h3>
+          <div class="experience-list">
+            <article class="experience-item">
+              <div class="exp-date">Remote (8 Mos)</div>
+              <div class="exp-info">
+                <h4>UI/UX Designer</h4>
+                <h6>Remote Design Role</h6>
+              </div>
+            </article>
+
+            <article class="experience-item">
+              <div class="exp-date">7 Years</div>
+              <div class="exp-info">
+                <h4>Graphic Designer</h4>
+                <h6>Freelancer.com</h6>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Expertise -->
+        <section class="glass-card">
+          <h3 class="section-title">My Expert Area</h3>
+          <div class="expertise-grid">
+            <div class="skill-card">Figma</div>
+            <div class="skill-card">n8n</div>
+            <div class="skill-card">React</div>
+            <div class="skill-card">NestJS</div>
+            <div class="skill-card">AI Agents</div>
+            <div class="skill-card">TensorFlow</div>
+          </div>
+        </section>
+      </div>
+
+      <!-- RIGHT COLUMN: Projects -->
+      <section class="glass-card">
+        <h3 class="section-title">Recent Projects</h3>
+        <div class="project-list">
+          <article class="project-item project-clickable" onclick="openDeepsafeGallery()">
+            <div class="project-title">DEEPSAFE 🛡️</div>
+            <div class="project-desc">AI Deepfake Detection System - Click to view</div>
+          </article>
+
+          <article class="project-item project-clickable" onclick="openCreatorHubGallery()">
+            <div class="project-title">CreatorHub 👁️</div>
+            <div class="project-desc">Web3 UI/UX Platform - Click to view</div>
+          </article>
+
+          <article class="project-item project-clickable" onclick="openCampusGallery()">
+            <div class="project-title">Campus Marketplace 🛒</div>
+            <div class="project-desc">Full-Stack University App - Click to view</div>
+          </article>
+        </div>
+      </section>
+
+    </div>
+
+  </main>
+
+  <!-- Modal Gallery for Creator Hub -->
+  <div id="galleryModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeGallery()">&times;</span>
+      <h2 class="gallery-title">Creator Hub - Web3 NFT Platform</h2>
+
+      <div class="gallery-container">
+        <button class="gallery-nav prev" onclick="changeSlide(-1)">&#10094;</button>
+
+        <div class="gallery-slides">
+          <div class="slide active">
+            <img src="assets/img/projects/creatorhub/Home page.jpg" alt="Creator Hub Home Page">
+            <p class="slide-caption">Homepage: "Amplify Your Audience. Monetize Your Genius" - The social hub where
+              content meets creativity</p>
+          </div>
+          <div class="slide">
+            <img src="assets/img/projects/creatorhub/Dashboard.jpg" alt="Creator Hub Dashboard">
+            <p class="slide-caption">Dashboard with transaction analytics, NFT stats, audience growth metrics, and
+              wallet integration</p>
+          </div>
+          <div class="slide">
+            <img src="assets/img/projects/creatorhub/Explore.jpg" alt="Creator Hub Explore">
+            <p class="slide-caption">Explore page featuring NFT categories: Animation, Art, Music, Photography, Trading
+              Cards, and more</p>
+          </div>
+          <div class="slide">
+            <img src="assets/img/projects/creatorhub/mint nft.jpg" alt="Creator Hub Mint NFT">
+            <p class="slide-caption">NFT minting interface with drag-and-drop upload, wallet connection, and blockchain
+              integration</p>
+          </div>
+          <div class="slide">
+            <img src="assets/img/projects/creatorhub/ranking.jpg" alt="Creator Hub Ranking">
+            <p class="slide-caption">Ranking system displaying top creators, trending NFTs, and marketplace leaderboards
+            </p>
+          </div>
+          <div class="slide">
+            <img src="assets/img/projects/creatorhub/sign in .jpg" alt="Creator Hub Sign In">
+            <p class="slide-caption">Sign in page with Web3 wallet authentication and secure blockchain connectivity</p>
+          </div>
+          <div class="slide">
+            <img src="assets/img/projects/creatorhub/creator hub.jpg" alt="Creator Hub Complete Overview">
+            <p class="slide-caption">Complete platform overview showcasing all features and user interface elements</p>
+          </div>
+        </div>
+
+        <button class="gallery-nav next" onclick="changeSlide(1)">&#10095;</button>
+      </div>
+
+      <div class="slide-counter">
+        <span id="currentSlide">1</span> / <span id="totalSlides">7</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Gallery for DEEPSAFE -->
+  <div id="deepsafeModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeDeepsafeGallery()">&times;</span>
+      <h2 class="gallery-title">DEEPSAFE - AI Deepfake Detection System</h2>
+
+      <div class="gallery-container">
+        <button class="gallery-nav prev" onclick="changeDeepsafeSlide(-1)">&#10094;</button>
+
+        <div class="gallery-slides">
+          <div class="slide active">
+            <img src="assets/img/projects/Deepsafe/Desktop - 1.png" alt="DEEPSAFE Dashboard">
+            <p class="slide-caption">Main dashboard with deepfake detection controls and real-time analysis interface
+            </p>
+          </div>
+          <div class="slide">
+            <img src="assets/img/projects/Deepsafe/Desktop - 2.png" alt="DEEPSAFE Detection">
+            <p class="slide-caption">AI-powered detection engine analyzing media content for deepfake manipulation</p>
+          </div>
+          <div class="slide">
+            <img src="assets/img/projects/Deepsafe/Desktop - 3.png" alt="DEEPSAFE Analysis">
+            <p class="slide-caption">Detailed analysis results showing confidence scores and manipulation indicators</p>
+          </div>
+          <div class="slide">
+            <img src="assets/img/projects/Deepsafe/Desktop - 4.png" alt="DEEPSAFE Features">
+            <p class="slide-caption">Feature overview showcasing AI models, detection algorithms, and verification tools
+            </p>
+          </div>
+          <div class="slide">
+            <img src="assets/img/projects/Deepsafe/Desktop - 5.png" alt="DEEPSAFE Results">
+            <p class="slide-caption">Results visualization with heatmaps and detection probability metrics</p>
+          </div>
+          <div class="slide">
+            <img src="assets/img/projects/Deepsafe/Desktop - 6.png" alt="DEEPSAFE Upload">
+            <p class="slide-caption">Media upload interface supporting video and image analysis</p>
+          </div>
+          <div class="slide">
+            <img src="assets/img/projects/Deepsafe/Desktop - 7.png" alt="DEEPSAFE Settings">
+            <p class="slide-caption">Advanced settings and model configuration options for customized detection</p>
+          </div>
+        </div>
+
+        <button class="gallery-nav next" onclick="changeDeepsafeSlide(1)">&#10095;</button>
+      </div>
+
+      <div class="slide-counter">
+        <span id="deepsafeCurrentSlide">1</span> / <span id="deepsafeTotalSlides">7</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Gallery for Campus Marketplace -->
+  <div id="campusModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeCampusGallery()">&times;</span>
+      <h2 class="gallery-title">Campus Marketplace - Full-Stack University App</h2>
+
+      <div class="gallery-container">
+        <button class="gallery-nav prev" onclick="changeCampusSlide(-1)">&#10094;</button>
+
+        <div class="gallery-slides">
+          <div class="slide active">
+            <img src="assets/img/projects/campus-marketplace/hero.png" alt="Campus Marketplace Hero">
+            <p class="slide-caption">Landing page: "Buy &amp; Sell Within Your Campus" — the trusted marketplace for university students to trade textbooks, notes, calculators, and more</p>
+          </div>
+          <div class="slide">
+            <img src="assets/img/projects/campus-marketplace/login.png" alt="Campus Marketplace Login">
+            <p class="slide-caption">Authentication modal with Log In / Sign Up toggle, university email validation, and secure sign-in flow</p>
+          </div>
+          <div class="slide">
+            <img src="assets/img/projects/campus-marketplace/browse.png" alt="Campus Marketplace Browse Products">
+            <p class="slide-caption">Browse Products page with real product listings including books, notes, calculators and lecture sets — searchable and filterable by category</p>
+          </div>
+          <div class="slide">
+            <img src="assets/img/projects/campus-marketplace/footer.png" alt="Campus Marketplace Footer">
+            <p class="slide-caption">Site footer with quick links, category navigation, and support resources — built for university students by Abdul Moeed Khan</p>
+          </div>
+        </div>
+
+        <button class="gallery-nav next" onclick="changeCampusSlide(1)">&#10095;</button>
+      </div>
+
+      <div class="slide-counter">
+        <span id="campusCurrentSlide">1</span> / <span id="campusTotalSlides">4</span>
+      </div>
+    </div>
+  </div>
+
+
+  <script>
+    // Creator Hub Gallery
+    let currentSlideIndex = 0;
+
+    function openCreatorHubGallery() {
+      document.getElementById('galleryModal').style.display = 'flex';
+      showSlide(0);
+    }
+
+    function closeGallery() {
+      document.getElementById('galleryModal').style.display = 'none';
+    }
+
+    function changeSlide(direction) {
+      const modal = document.getElementById('galleryModal');
+      const slides = modal.querySelectorAll('.slide');
+      currentSlideIndex += direction;
+
+      if (currentSlideIndex >= slides.length) currentSlideIndex = 0;
+      if (currentSlideIndex < 0) currentSlideIndex = slides.length - 1;
+
+      showSlide(currentSlideIndex);
+    }
+
+    function showSlide(index) {
+      const modal = document.getElementById('galleryModal');
+      const slides = modal.querySelectorAll('.slide');
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('active', i === index);
+      });
+      document.getElementById('currentSlide').textContent = index + 1;
+    }
+
+    // DEEPSAFE Gallery
+    let deepsafeSlideIndex = 0;
+
+    function openDeepsafeGallery() {
+      document.getElementById('deepsafeModal').style.display = 'flex';
+      showDeepsafeSlide(0);
+    }
+
+    function closeDeepsafeGallery() {
+      document.getElementById('deepsafeModal').style.display = 'none';
+    }
+
+    function changeDeepsafeSlide(direction) {
+      const modal = document.getElementById('deepsafeModal');
+      const slides = modal.querySelectorAll('.slide');
+      deepsafeSlideIndex += direction;
+
+      if (deepsafeSlideIndex >= slides.length) deepsafeSlideIndex = 0;
+      if (deepsafeSlideIndex < 0) deepsafeSlideIndex = slides.length - 1;
+
+      showDeepsafeSlide(deepsafeSlideIndex);
+    }
+
+    function showDeepsafeSlide(index) {
+      const modal = document.getElementById('deepsafeModal');
+      const slides = modal.querySelectorAll('.slide');
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('active', i === index);
+      });
+      document.getElementById('deepsafeCurrentSlide').textContent = index + 1;
+    }
+
+    // Campus Marketplace Gallery
+    let campusSlideIndex = 0;
+
+    function openCampusGallery() {
+      document.getElementById('campusModal').style.display = 'flex';
+      showCampusSlide(0);
+    }
+
+    function closeCampusGallery() {
+      document.getElementById('campusModal').style.display = 'none';
+    }
+
+    function changeCampusSlide(direction) {
+      const modal = document.getElementById('campusModal');
+      const slides = modal.querySelectorAll('.slide');
+      campusSlideIndex += direction;
+
+      if (campusSlideIndex >= slides.length) campusSlideIndex = 0;
+      if (campusSlideIndex < 0) campusSlideIndex = slides.length - 1;
+
+      showCampusSlide(campusSlideIndex);
+    }
+
+    function showCampusSlide(index) {
+      const modal = document.getElementById('campusModal');
+      const slides = modal.querySelectorAll('.slide');
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('active', i === index);
+      });
+      document.getElementById('campusCurrentSlide').textContent = index + 1;
+    }
+
+    // Close modal when clicking outside
+    window.onclick = function (event) {
+      const creatorModal = document.getElementById('galleryModal');
+      const deepsafeModal = document.getElementById('deepsafeModal');
+
+      if (event.target === creatorModal) {
+        closeGallery();
+      }
+      if (event.target === deepsafeModal) {
+        closeDeepsafeGallery();
+      }
+      if (event.target === campusModal) {
+        closeCampusGallery();
+      }
+    }
+
+    // Keyboard navigation
+    document.addEventListener('keydown', function (e) {
+      const creatorModal = document.getElementById('galleryModal');
+      const deepsafeModal = document.getElementById('deepsafeModal');
+      const campusModal = document.getElementById('campusModal');
+
+      if (creatorModal.style.display === 'flex') {
+        if (e.key === 'ArrowLeft') changeSlide(-1);
+        if (e.key === 'ArrowRight') changeSlide(1);
+        if (e.key === 'Escape') closeGallery();
+      }
+
+      if (deepsafeModal.style.display === 'flex') {
+        if (e.key === 'ArrowLeft') changeDeepsafeSlide(-1);
+        if (e.key === 'ArrowRight') changeDeepsafeSlide(1);
+        if (e.key === 'Escape') closeDeepsafeGallery();
+      }
+
+      if (campusModal.style.display === 'flex') {
+        if (e.key === 'ArrowLeft') changeCampusSlide(-1);
+        if (e.key === 'ArrowRight') changeCampusSlide(1);
+        if (e.key === 'Escape') closeCampusGallery();
+      }
+    });
+  </script>
+
+  <footer>
+    <p>&copy; 2026 Abdul Moeed Khan. Built with AI.</p>
+  </footer>
+
+</body>
+
+</html>

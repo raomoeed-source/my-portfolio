@@ -93,6 +93,11 @@
             <div class="project-title">Campus Marketplace 🛒</div>
             <div class="project-desc">Full-Stack University App - Click to view</div>
           </article>
+
+          <article class="project-item project-clickable" onclick="openGenzyGallery()">
+            <div class="project-title">GenZy Go ⚡</div>
+            <div class="project-desc">Neo-Brutalist Streetwear E-Commerce - Click to view</div>
+          </article>
         </div>
       </section>
 
@@ -242,6 +247,51 @@
     </div>
   </div>
 
+  <!-- Modal Gallery for GenZy Go -->
+  <div id="genzyModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeGenzyGallery()">&times;</span>
+      <h2 class="gallery-title">GenZy Go ⚡ — Neo-Brutalist Streetwear E-Commerce</h2>
+
+      <div class="gallery-container">
+        <button class="gallery-nav prev" onclick="changeGenzySlide(-1)">&#10094;</button>
+
+        <div class="gallery-slides">
+          <div class="slide active">
+            <img src="assets/img/projects/genzy-go/home.png" alt="GenZy Go Hero">
+            <p class="slide-caption">Hero landing page — DROP / SEASON / 001. Neo-brutalist dark design with neon yellow accents, featuring 240+ pieces listed, 62% avg saving, 100% authenticity rate</p>
+          </div>
+          <div class="slide">
+            <img src="assets/img/projects/genzy-go/products.png" alt="GenZy Go Product Catalog">
+            <p class="slide-caption">THE VAULT — Product catalog with filter tabs (All Pieces / Cargos / Denim / Trousers), 2-column grid featuring premium deadstock streetwear pieces</p>
+          </div>
+          <div class="slide">
+            <img src="assets/img/projects/genzy-go/detail.png" alt="GenZy Go Product Detail">
+            <p class="slide-caption">Product detail view with full-width imagery, size selectors (XS–XXL), and neon yellow "ADD TO BAG" CTA — built with Framer Motion animations</p>
+          </div>
+          <div class="slide">
+            <img src="assets/img/projects/genzy-go/cart.png" alt="GenZy Go Shopping Cart">
+            <p class="slide-caption">Shopping cart drawer — YOUR BAG with quantity controls, live total calculation, and CHECKOUT button. Built on Next.js 16 with TypeScript and Tailwind CSS</p>
+          </div>
+          <div class="slide">
+            <img src="assets/img/projects/genzy-go/login.png" alt="GenZy Go Login">
+            <p class="slide-caption">Login &amp; Register screen — Sign In / Sign Up toggle with email &amp; password fields, JWT authentication connecting to the NestJS backend API</p>
+          </div>
+          <div class="slide">
+            <img src="assets/img/projects/genzy-go/checkout.png" alt="GenZy Go Checkout">
+            <p class="slide-caption">Checkout page — full shipping form with sticky order summary, free shipping notice, SSL badge, and animated success screen after order is placed</p>
+          </div>
+        </div>
+
+        <button class="gallery-nav next" onclick="changeGenzySlide(1)">&#10095;</button>
+      </div>
+
+      <div class="slide-counter">
+        <span id="genzyCurrentSlide">1</span> / <span id="genzyTotalSlides">6</span>
+      </div>
+    </div>
+  </div>
+
 
   <script>
     // Creator Hub Gallery
@@ -340,10 +390,44 @@
       document.getElementById('campusCurrentSlide').textContent = index + 1;
     }
 
+    // GenZy Go Gallery
+    let genzySlideIndex = 0;
+
+    function openGenzyGallery() {
+      document.getElementById('genzyModal').style.display = 'flex';
+      showGenzySlide(0);
+    }
+
+    function closeGenzyGallery() {
+      document.getElementById('genzyModal').style.display = 'none';
+    }
+
+    function changeGenzySlide(direction) {
+      const modal = document.getElementById('genzyModal');
+      const slides = modal.querySelectorAll('.slide');
+      genzySlideIndex += direction;
+
+      if (genzySlideIndex >= slides.length) genzySlideIndex = 0;
+      if (genzySlideIndex < 0) genzySlideIndex = slides.length - 1;
+
+      showGenzySlide(genzySlideIndex);
+    }
+
+    function showGenzySlide(index) {
+      const modal = document.getElementById('genzyModal');
+      const slides = modal.querySelectorAll('.slide');
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('active', i === index);
+      });
+      document.getElementById('genzyCurrentSlide').textContent = index + 1;
+    }
+
     // Close modal when clicking outside
     window.onclick = function (event) {
       const creatorModal = document.getElementById('galleryModal');
       const deepsafeModal = document.getElementById('deepsafeModal');
+      const campusModal = document.getElementById('campusModal');
+      const genzyModal = document.getElementById('genzyModal');
 
       if (event.target === creatorModal) {
         closeGallery();
@@ -354,6 +438,9 @@
       if (event.target === campusModal) {
         closeCampusGallery();
       }
+      if (event.target === genzyModal) {
+        closeGenzyGallery();
+      }
     }
 
     // Keyboard navigation
@@ -361,6 +448,7 @@
       const creatorModal = document.getElementById('galleryModal');
       const deepsafeModal = document.getElementById('deepsafeModal');
       const campusModal = document.getElementById('campusModal');
+      const genzyModal = document.getElementById('genzyModal');
 
       if (creatorModal.style.display === 'flex') {
         if (e.key === 'ArrowLeft') changeSlide(-1);
@@ -378,6 +466,12 @@
         if (e.key === 'ArrowLeft') changeCampusSlide(-1);
         if (e.key === 'ArrowRight') changeCampusSlide(1);
         if (e.key === 'Escape') closeCampusGallery();
+      }
+
+      if (genzyModal.style.display === 'flex') {
+        if (e.key === 'ArrowLeft') changeGenzySlide(-1);
+        if (e.key === 'ArrowRight') changeGenzySlide(1);
+        if (e.key === 'Escape') closeGenzyGallery();
       }
     });
   </script>
